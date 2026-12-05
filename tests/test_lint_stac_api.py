@@ -29,6 +29,7 @@ def invalid_url():
     return "https://example.com/not-a-real-endpoint"
 
 
+@pytest.mark.network
 def test_item_collection_validation(item_collection_url):
     """Test item collection validation with a real STAC API endpoint."""
     linter = ApiLinter(
@@ -55,6 +56,7 @@ def test_item_collection_validation(item_collection_url):
         assert result["asset_type"] == "ITEM"
 
 
+@pytest.mark.network
 def test_item_collection_with_pages(item_collection_url):
     """Test item collection validation with pages parameter."""
     # Test with 1 page
@@ -82,6 +84,7 @@ def test_item_collection_with_pages(item_collection_url):
     assert linter_2pages.pages == 2
 
 
+@pytest.mark.network
 def test_collections_validation(collections_url):
     """Test collections validation with a real STAC API endpoint."""
     linter = ApiLinter(
@@ -185,6 +188,7 @@ def _load_sample(name):
         return json.load(f)
 
 
+@pytest.mark.network
 def test_fast_mode_validates_remote_objects():
     """--fast on a remote source validates each object instead of reporting all valid."""
     valid_item = _load_sample("core-item.json")
@@ -250,6 +254,7 @@ def test_lint_populates_best_practices():
     assert any(len(result["best_practices"]) > 0 for result in results)
 
 
+@pytest.mark.network
 def test_item_collection_message_display(item_collection_url):
     """Test that item_collection_message correctly displays validation results."""
     linter = ApiLinter(
@@ -273,6 +278,7 @@ def test_item_collection_message_display(item_collection_url):
         mock_secho.assert_any_call("Pages = 1")
 
 
+@pytest.mark.network
 def test_collections_message_display(collections_url):
     """Test that collections_message correctly displays validation results."""
     linter = ApiLinter(
@@ -295,6 +301,7 @@ def test_collections_message_display(collections_url):
         mock_secho.assert_any_call("Pages = 1")
 
 
+@pytest.mark.network
 def test_pages_parameter_handling(item_collection_url):
     """Test that the pages parameter correctly limits pagination."""
     # Test with explicit pages=1

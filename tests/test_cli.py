@@ -33,6 +33,7 @@ def test_cli_version(runner):
     assert "version" in result.output
 
 
+@pytest.mark.network
 def test_cli_validate_local_file(runner):
     """Test validating a local file."""
     test_file = os.path.join(
@@ -43,6 +44,7 @@ def test_cli_validate_local_file(runner):
     assert "Passed: True" in result.output
 
 
+@pytest.mark.network
 def test_cli_validate_recursive(runner):
     """Recursive validation exits non-zero when a child object fails."""
     test_dir = os.path.join(
@@ -53,6 +55,7 @@ def test_cli_validate_recursive(runner):
     assert "Assets Checked" in result.output
 
 
+@pytest.mark.network
 def test_cli_validate_recursive_fast(runner):
     """--recursive --fast detects, displays, and fails on child errors."""
     test_dir = os.path.join(
@@ -65,6 +68,7 @@ def test_cli_validate_recursive_fast(runner):
     assert "must contain" in result.output
 
 
+@pytest.mark.network
 def test_cli_output_to_file(runner):
     """Test output to file with --output flag."""
     test_file = os.path.join(
@@ -305,6 +309,7 @@ def test_is_item_collection_with_mock_url():
         assert is_item_collection("https://example.com/items") is True
 
 
+@pytest.mark.network
 def test_cli_auto_detect_item_collection(runner):
     """Test that the CLI automatically detects and validates item collections."""
     test_file = os.path.join(
@@ -507,6 +512,7 @@ def test_cli_collections_flag_on_catalogs_errors(runner):
     assert "did you mean --catalogs" in result.output
 
 
+@pytest.mark.network
 def test_cli_auto_detect_respects_explicit_flag(runner):
     """Test that explicit --item-collection flag still works."""
     test_file = os.path.join(
@@ -535,6 +541,7 @@ def test_cli_auto_detect_does_not_trigger_with_recursive(runner):
         assert mock_linter.called
 
 
+@pytest.mark.network
 def test_cli_fast_validation_single_file(runner):
     """Test --fast flag with a single file."""
     test_file = os.path.join(
@@ -545,6 +552,7 @@ def test_cli_fast_validation_single_file(runner):
     assert "stac-valid FastValidator" in result.output
 
 
+@pytest.mark.network
 def test_cli_fast_validation_item_collection(runner):
     """Test --fast flag with an item collection."""
     test_file = os.path.join(
@@ -557,6 +565,7 @@ def test_cli_fast_validation_item_collection(runner):
     assert "Schemas checked:" in result.output
 
 
+@pytest.mark.network
 def test_cli_fast_validation_shows_timing(runner):
     """Test that --fast flag shows timing information."""
     test_file = os.path.join(
