@@ -1,5 +1,7 @@
 from unittest import mock
 
+import pytest
+
 from stac_check.lint import Linter
 
 
@@ -11,6 +13,7 @@ def _fake_get(url, headers=None, *args, **kwargs):
     raise OSError(f"Simulated network failure for {url}")
 
 
+@pytest.mark.network
 @mock.patch("stac_check.lint._http_head_status", side_effect=_fake_get)
 def test_lint_assets_no_links(mock_get):
     file = "sample_files/1.0.0/core-item.json"
@@ -34,6 +37,7 @@ def test_lint_assets_no_links(mock_get):
     }
 
 
+@pytest.mark.network
 @mock.patch("stac_check.lint._http_head_status", side_effect=_fake_get)
 def test_linter_bad_assets(mock_get):
     file = "sample_files/1.0.0/core-item-bad-links.json"
@@ -53,6 +57,7 @@ def test_linter_bad_assets(mock_get):
     assert linter.invalid_asset_request == asset_request_errors
 
 
+@pytest.mark.network
 @mock.patch("stac_check.lint._http_head_status", side_effect=_fake_get)
 def test_linter_bad_links(mock_get):
     file = "sample_files/1.0.0/core-item-bad-links.json"
@@ -72,6 +77,7 @@ def test_linter_bad_links(mock_get):
     assert linter.invalid_link_request == link_request_errors
 
 
+@pytest.mark.network
 @mock.patch("stac_check.lint._http_head_status", side_effect=_fake_get)
 def test_linter_bad_links_assets(mock_get):
     file = "sample_files/1.0.0/core-item-bad-links.json"

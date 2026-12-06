@@ -6,6 +6,11 @@ The format is (loosely) based on [Keep a Changelog](http://keepachangelog.com/) 
 
 ## Unreleased
 
+### Changed
+
+- Mark with "pytest.mark.network" all the tests that require access to the internet [176](https://github.com/stac-utils/stac-check/pull/176).
+  With the new mark, now it is possible to exclude such tests, if needed, with `pytest -m "not network"`.
+
 ## [v2.2.0] - 2026-11-29
 
 ### Changed

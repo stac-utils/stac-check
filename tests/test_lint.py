@@ -1,10 +1,12 @@
 import json
 
+import pytest
 import requests_mock
 
 from stac_check.lint import Linter
 
 
+@pytest.mark.network
 def test_linter_collection():
     file = "sample_files/1.0.0/collection.json"
     linter = Linter(file, assets=False, links=False)
@@ -14,6 +16,7 @@ def test_linter_collection():
     assert linter.check_summaries() == True
 
 
+@pytest.mark.network
 def test_linter_collection_no_summaries():
     file = "sample_files/1.0.0/collection-no-summaries.json"
     linter = Linter(file, assets=False, links=False)
@@ -31,6 +34,7 @@ def test_linter_collection_no_summaries():
     ]
 
 
+@pytest.mark.network
 def test_linter_catalog():
     file = "sample_files/1.0.0/catalog.json"
     linter = Linter(file, assets=False, links=False)
@@ -125,6 +129,7 @@ def test_catalog_name():
     assert linter.check_catalog_file_name()
 
 
+@pytest.mark.network
 def test_lint_header():
     file = "sample_files/1.0.0/core-item.json"
     url = "https://localhost/" + file
@@ -153,6 +158,7 @@ def test_lint_header():
         assert msg["error_type"] == "FastValidationError"
 
 
+@pytest.mark.network
 def test_verbose_error_message():
     """Invalid items report the FastValidator error and structured
     per-error details in the message's errors list."""
@@ -169,6 +175,7 @@ def test_verbose_error_message():
     assert "affected_items" in errors[0]
 
 
+@pytest.mark.network
 def test_linter_fast_validates_valid_dict():
     """Fast mode should actually validate dicts, not skip validation."""
     file = "sample_files/1.0.0/core-item.json"
@@ -265,6 +272,7 @@ def test_linter_unrecognized_json_reports_error():
     assert "type" in linter.error_msg.lower() or "Unknown" in linter.error_msg
 
 
+@pytest.mark.network
 def test_linter_draft07_extension_schema():
     """Draft-07 extension schemas validate under their declared dialect.
 

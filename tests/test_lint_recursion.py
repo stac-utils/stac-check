@@ -6,6 +6,7 @@ from stac_check import display_messages
 from stac_check.lint import Linter
 
 
+@pytest.mark.network
 def test_linter_collection_recursive():
     file = "sample_files/1.0.0/catalog-with-bad-item.json"
     linter = Linter(file, assets=False, links=False, recursive=True)
@@ -21,6 +22,7 @@ def test_linter_collection_recursive():
         assert msg["path"].endswith("bad-item.json")
 
 
+@pytest.mark.network
 def test_linter_recursive_keeps_all_results_on_failure():
     """validate_all retains every validated object when the run fails, and
     the walk continues past an invalid item link (stac-valid >= 4.6.4)."""
@@ -234,6 +236,7 @@ def test_linter_recursive_output_suppressed(capsys):
     assert '"valid_stac"' not in out
 
 
+@pytest.mark.network
 def test_linter_recursive_fast():
     """--recursive --fast uses FastValidator to validate the whole catalog."""
     file = "sample_files/1.0.0/catalog-with-bad-item.json"
@@ -251,6 +254,7 @@ def test_linter_recursive_fast():
     assert len(valid) == 2
 
 
+@pytest.mark.network
 def test_linter_recursive_fast_missing_child():
     """Children that fail to load are reported as failed results."""
     file = "sample_files/1.0.0/catalog-with-missing-item.json"
@@ -424,6 +428,7 @@ def test_validate_collection_fast_forwards_headers():
     assert all(h == {"Authorization": "Bearer token"} for h in seen)
 
 
+@pytest.mark.network
 def test_linter_recursive_lints_each_object():
     """--recursive attaches best practices to each result without
     re-validating; geometry errors are attached when --geometry is passed,
@@ -438,6 +443,7 @@ def test_linter_recursive_lints_each_object():
     assert any("title" in msg for msg in catalog["best_practices"])
 
 
+@pytest.mark.network
 def test_linter_recursive_fast_validates_root_once(monkeypatch):
     """The root document is validated by run_recursive() only; validate_file
     is not invoked separately, and the linter message reflects the root."""
@@ -457,6 +463,7 @@ def test_linter_recursive_fast_validates_root_once(monkeypatch):
     assert linter.asset_type == "CATALOG"
 
 
+@pytest.mark.network
 def test_recursive_message_fast(capsys):
     """Fast recursive display shows the compact summary with timing
     information; per-asset output requires --verbose."""
@@ -470,6 +477,7 @@ def test_recursive_message_fast(capsys):
     assert "Asset 1:" not in out
 
 
+@pytest.mark.network
 def test_recursive_message_verbose_shows_assets(capsys):
     """--verbose shows the per-asset detail blocks."""
     file = "sample_files/1.0.0/catalog-with-bad-item.json"
@@ -582,6 +590,7 @@ def test_recursive_message_fast_silences_output(monkeypatch, capsys):
     assert "Passed: 25/25" in out
 
 
+@pytest.mark.network
 def test_linter_recursive_remote_pre_1_0_rejected():
     """The remote radarstac catalog declares STAC 0.7.0 and is now
     rejected with a clear error instead of resolving pre-1.0 schemas."""
@@ -594,6 +603,7 @@ def test_linter_recursive_remote_pre_1_0_rejected():
     assert msg["error_type"] == "UnsupportedVersionError"
 
 
+@pytest.mark.network
 def test_linter_recursive_100():
     file = "https://digital-atlas.s3.amazonaws.com/stac/public_stac/population/worldpop_2020/collection.json"
     stac = Linter(file, assets=False, links=False, recursive=True, fast=True)
@@ -833,6 +843,7 @@ def test_recursive_remote_items_limit_off(monkeypatch):
     assert not any("limit=" in u for u in seen_urls)
 
 
+@pytest.mark.network
 def test_recursive_headers_on_all_wire_requests(monkeypatch):
     """--header values reach every remote fetch during a remote walk:
     the initial document fetch, list pages, and prefetch-worker fetches

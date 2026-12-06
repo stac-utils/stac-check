@@ -48,3 +48,8 @@ packages = ["stac_check"]
 
 [tool.setuptools.package-data]
 stac_check = ["**/*"]
+
+[tool.pytest.ini_options]
+markers = [
+    "network: test requires network access",
+]

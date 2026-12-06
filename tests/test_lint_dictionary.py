@@ -1,6 +1,9 @@
+import pytest
+
 from stac_check.lint import Linter
 
 
+@pytest.mark.network
 def test_lint_dict_collection():
     file = {
         "id": "simple-collection",
@@ -76,6 +79,7 @@ def test_lint_dict_collection():
     assert linter.check_catalog_file_name() == True
 
 
+@pytest.mark.network
 def test_lint_dict_item():
     file = {
         "stac_version": "1.0.0",
