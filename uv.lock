@@ -1464,7 +1464,7 @@ wheels = [
 
 [[package]]
 name = "stac-valid"
-version = "4.7.1"
+version = "4.9.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -1475,9 +1475,9 @@ dependencies = [
     { name = "requests" },
     { name = "tqdm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/28/53/b11a46316b9a4c5223fdfc17db300454d3083aac3d007f739c5b05b7c55e/stac_valid-4.7.1.tar.gz", hash = "sha256:ad77bb3e13875c35979fa319ebb1089a0d28750c7daf8b5d202d583f2ba594e6", size = 113978, upload-time = "2026-11-28T12:02:38.622Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/dc/ac/116a2c805aa349201c20bcf4925ac37dc1afec33118362888b522252ec3f/stac_valid-4.9.1.tar.gz", hash = "sha256:82bdcc60f6f16bae9f55dd6427ee69496b3c7887195a2c463495e94c8ffb3615", size = 127582, upload-time = "2026-12-03T03:48:27.682Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b3/87/48e802b4873502b5ce4264f86c61572875a6a28fba4f5a4aedd410e47ea1/stac_valid-4.7.1-py3-none-any.whl", hash = "sha256:2d470e26e843885c5572c2f8fd9b489cd67faefbae07ea1864a1d99b17d2edb3", size = 63445, upload-time = "2026-11-28T12:02:37.366Z" },
+    { url = "https://files.pythonhosted.org/packages/c6/36/7763255c86447eaf5bbeceddb6a2310fc9b0480fe65838bba325fe1287bf/stac_valid-4.9.1-py3-none-any.whl", hash = "sha256:eacb5ea75866a01b5bd2c3424e08efac278f20c58a55a2b8ba08eb896deef092", size = 68121, upload-time = "2026-12-03T03:48:25.732Z" },
 ]
 
 [[package]]
